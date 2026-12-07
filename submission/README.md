@@ -22,8 +22,8 @@ exporter `CVAT for video 1.1` / `CVAT for images 1.1` và importer `CVAT 1.1` đ
 | Minh | Annotator c1, data engineer | Gán clip c1 và 4 ảnh landmark của c1; gom 6 ZIP, làm sạch ZIP, chạy `normalize`, `check`, `compare`, `qc`; sửa 2 lỗi của c1 (biên event nhắm mắt, thiếu lý do ở mắt lệch). |
 | Hậu | Annotator c2, QC | Gán clip c2 và 4 ảnh của c2; sửa event điện thoại thừa và cụm sống mũi chưa Group; điền phiếu QC `qc_form.csv`. |
 | Lương | Annotator c3, báo cáo | Gán clip c3 và 4 ảnh của c3; sửa biên event ngáp và lý do khẩu trang; viết `report.md`. |
-| Thọ | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), không xem bản của Minh trước khi xong; cùng Kien đọc kết quả đồng thuận. |
-| Kien | Reviewer / adjudicator | Xem 15 flag lần 1 trên CVAT, ghi `review_log.csv`; phân xử bất đồng giữa Minh và Thọ; chốt quyết định QC. |
+| Thọ | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), không xem bản của Minh trước khi xong; cùng Kiên đọc kết quả đồng thuận. |
+| Kiên | Reviewer / adjudicator | Xem 15 flag lần 1 trên CVAT, ghi `review_log.csv`; phân xử bất đồng giữa Minh và Thọ; chốt quyết định QC. |
 
 ## Lệnh chạy lại
 
