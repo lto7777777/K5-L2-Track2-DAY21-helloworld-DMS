@@ -39,7 +39,7 @@ lại ngay dưới gọng và vị trí không mơ hồ. Ảnh LaPa chỉ gán m
 
 ## 3. Số liệu trước và sau
 
-`check` lần 1 cho 15 flag (8 error, 7 review). Reviewer E xem từng flag trên CVAT: 12 là lỗi thật và đã sửa, 3 là
+`check` lần 1 cho 15 flag (8 error, 7 review). Reviewer Kien xem từng flag trên CVAT: 12 là lỗi thật và đã sửa, 3 là
 false positive (hai event chạm cuối clip và một cụm mắt bị tay che). Sáu lỗi gốc gồm: `false` đặt ở frame cuối thay vì
 end+1 (c1 nhắm mắt, c3 ngáp), event điện thoại thừa ở c2 10–29, thiếu `review_reason` ở mắt lệch c1, cụm `songmui`
 chưa Group ở c2 f261, và `moitrong` outside thiếu lý do ở c3 f319. Lần 2 còn 3 flag, đều là review đã ghi lý do;
@@ -61,7 +61,7 @@ hai trên ba event thật bị lệch biên ngay tại ngưỡng 15/16 và 29/30
 
 ## 4. Đồng thuận và phân xử
 
-D gán lại c1 độc lập (video + 3 ảnh tổng hợp). `compare --intersect` giữa bản sau sửa của A và bản của D:
+Thọ gán lại c1 độc lập (video + 3 ảnh tổng hợp). `compare --intersect` giữa bản sau sửa của Minh và bản của Thọ:
 
 * state: 480 frame, `frame_error_rate = 0`; agreement 1,0 ở mọi trường; Cohen's kappa 1,0 với eye_left, eye_right,
   eye, mouth và eyes_closed_event (head, gaze, yawn_event, phone_event chỉ có một lớp trong c1 nên kappa không xác định);
@@ -69,8 +69,8 @@ D gán lại c1 độc lập (video + 3 ảnh tổng hợp). `compare --intersec
   bản đều `pending`;
 * landmark: 150/150 điểm trong dung sai, NME 0,0016; hai bản cách nhau trung bình 0,6 px, xa nhất 1,6 px.
 
-Bất đồng duy nhất là face box: A dùng [214, 106, 426, 392], D dùng [216, 120, 424, 388]. `compare` không đo box và
-guideline không quy định mép trên khi trán bị tóc mái che. E giữ box của A vì nó ôm cả phần trán dưới tóc mái, giống quy
+Bất đồng duy nhất là face box: Minh dùng [214, 106, 426, 392], Thọ dùng [216, 120, 424, 388]. `compare` không đo box và
+guideline không quy định mép trên khi trán bị tóc mái che. Kien giữ box của Minh vì nó ôm cả phần trán dưới tóc mái, giống quy
 ước của buổi demo. Đồng thuận cao ở c1 là hợp lý vì media tổng hợp có biên rõ; con số này không nói lên độ khó của video
 thật.
 

@@ -19,11 +19,11 @@ exporter `CVAT for video 1.1` / `CVAT for images 1.1` và importer `CVAT 1.1` đ
 
 | Thành viên | Vai | Đóng góp |
 |---|---|---|
-| A | Annotator c1, data engineer | Gán clip c1 và 4 ảnh landmark của c1; gom 6 ZIP, làm sạch ZIP, chạy `normalize`, `check`, `compare`, `qc`; sửa 2 lỗi của c1 (biên event nhắm mắt, thiếu lý do ở mắt lệch). |
-| B | Annotator c2, QC | Gán clip c2 và 4 ảnh của c2; sửa event điện thoại thừa và cụm sống mũi chưa Group; điền phiếu QC `qc_form.csv`. |
-| C | Annotator c3, báo cáo | Gán clip c3 và 4 ảnh của c3; sửa biên event ngáp và lý do khẩu trang; viết `report.md`. |
-| D | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), không xem bản của A trước khi xong; cùng E đọc kết quả đồng thuận. |
-| E | Reviewer / adjudicator | Xem 15 flag lần 1 trên CVAT, ghi `review_log.csv`; phân xử bất đồng giữa A và D; chốt quyết định QC. |
+| Minh | Annotator c1, data engineer | Gán clip c1 và 4 ảnh landmark của c1; gom 6 ZIP, làm sạch ZIP, chạy `normalize`, `check`, `compare`, `qc`; sửa 2 lỗi của c1 (biên event nhắm mắt, thiếu lý do ở mắt lệch). |
+| Hậu | Annotator c2, QC | Gán clip c2 và 4 ảnh của c2; sửa event điện thoại thừa và cụm sống mũi chưa Group; điền phiếu QC `qc_form.csv`. |
+| Lương | Annotator c3, báo cáo | Gán clip c3 và 4 ảnh của c3; sửa biên event ngáp và lý do khẩu trang; viết `report.md`. |
+| Thọ | Annotator độc lập | Gán độc lập c1 (`-r2`: video + 3 ảnh tổng hợp), không xem bản của Minh trước khi xong; cùng Kien đọc kết quả đồng thuận. |
+| Kien | Reviewer / adjudicator | Xem 15 flag lần 1 trên CVAT, ghi `review_log.csv`; phân xử bất đồng giữa Minh và Thọ; chốt quyết định QC. |
 
 ## Lệnh chạy lại
 
@@ -33,10 +33,10 @@ Chạy ở gốc repo, sau khi giải nén `day21-g03-package.zip` và điền `
 python -m dms_lab preflight --config config/lab.yaml --cvat on      # 0 FAIL, [PASS] CVAT auth
 
 # tạo task trên CVAT (dry-run trước, rồi --apply)
-python -m dms_lab create-tasks --clips c1 --apply                   # A: day21-g03-state-g03-c1 + day21-g03-landmark-g03-c1
-python -m dms_lab create-tasks --clips c2 --apply                   # B
-python -m dms_lab create-tasks --clips c3 --apply                   # C
-python -m dms_lab create-tasks --clips c1 --replica 2 --apply       # D: ...-g03-c1-r2
+python -m dms_lab create-tasks --clips c1 --apply                   # Minh: day21-g03-state-g03-c1 + day21-g03-landmark-g03-c1
+python -m dms_lab create-tasks --clips c2 --apply                   # Hậu
+python -m dms_lab create-tasks --clips c3 --apply                   # Lương
+python -m dms_lab create-tasks --clips c1 --replica 2 --apply       # Thọ: ...-g03-c1-r2
 
 # lần 1: export, xoá e-mail trong <owner>, chuẩn hóa, kiểm
 python -m dms_lab export --out exports/before
@@ -78,7 +78,7 @@ và nhãn giữ nguyên. Thư mục `exports/` trong bài nộp là bản đã l
 | `normalized/` | đầu ra `normalize` từ `exports/after` |
 | `qc/before`, `qc/after` | `issues.csv`, `summary.json`, `report.html` |
 | `qc/review_log.csv` | 15 flag lần 1 đã xem: 12 `fixed`, 3 `false_positive` |
-| `qc/agreement.json` | `compare --intersect` giữa A (after) và D (`-r2`) |
+| `qc/agreement.json` | `compare --intersect` giữa Minh (after) và Thọ (`-r2`) |
 | `qc/qc_input_*.yaml`, `qc/qc_summary.json`, `qc/qc_form.csv` | số liệu theo tầng, quyết định trước/sau, phiếu QC |
 | `report.md` | ca khó, số liệu, phân xử, hạn chế |
 
