@@ -1,0 +1,200 @@
+{
+  "clips": {
+    "g03-c1": {
+      "frames": 480,
+      "observed": 480,
+      "exports": [
+        "day21-g03-state-g03-c1.zip!annotations.xml"
+      ],
+      "task_id": 65,
+      "segments": [
+        [
+          61,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "synthetic_rgb",
+      "scenario_tags": "fatigue"
+    },
+    "g03-c2": {
+      "frames": 480,
+      "observed": 469,
+      "exports": [
+        "day21-g03-state-g03-c2.zip!annotations.xml"
+      ],
+      "task_id": 67,
+      "segments": [
+        [
+          63,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "simulated_gray",
+      "scenario_tags": "distraction"
+    },
+    "g03-c3": {
+      "frames": 480,
+      "observed": 480,
+      "exports": [
+        "day21-g03-state-g03-c3.zip!annotations.xml"
+      ],
+      "task_id": 69,
+      "segments": [
+        [
+          65,
+          0,
+          479
+        ]
+      ],
+      "driver_id": "drv-g03",
+      "modality": "synthetic_rgb",
+      "scenario_tags": "occlusion"
+    }
+  },
+  "image_tasks": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "task_id": 66,
+      "job_id": null,
+      "segments": [
+        [
+          62,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "task_id": 68,
+      "job_id": null,
+      "segments": [
+        [
+          64,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "task_id": 70,
+      "job_id": null,
+      "segments": [
+        [
+          66,
+          0,
+          3
+        ]
+      ],
+      "images": 4
+    }
+  ],
+  "tool": "dms_lab 1.1.0",
+  "guideline_version": "dms-lab-v1.1",
+  "config": "D:\\AIA\\day21\\repo\\config\\lab.yaml",
+  "schema_sha256": {
+    "taxonomy": "8479d7c145e683ff9c68848854a6c9dd02a03fb5d264261198bdc99b91d89ae4",
+    "skeleton": "30bd53afe26e0d5a561c78eadfc644ae2260d55d114206274db8500d66629d52"
+  },
+  "manifest_dir": "D:\\AIA\\day21\\repo\\data\\manifests",
+  "manifest_sha256": {
+    "clips.csv": "1cd8a9d3deb2aafb4f824fced733ccd016876136869fb5a1b53158a1823c6c28",
+    "frame_map.csv": "b74da63af8650573124a3cfd7fce1e426596c23f571af65d5998539a31fcf3d1",
+    "assignments.csv": "8ab617da2be99f3d12fea7269cc05366ef1935b619c383075871c95a43b38a9d"
+  },
+  "inputs": [
+    {
+      "source": "day21-g03-landmark-g03-c1.zip!annotations.xml",
+      "sha256": "dad1f3c5ce2ac9a800c3142f2e6b4f6da89bb0b45bf4c148e012007f7b654008",
+      "kind": "images",
+      "task_id": 66,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c1",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c2.zip!annotations.xml",
+      "sha256": "3297406bb37369f9be09297aae3c4a7c2ed30d23f7c85282c2b1095beef1a9eb",
+      "kind": "images",
+      "task_id": 68,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c2",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-landmark-g03-c3.zip!annotations.xml",
+      "sha256": "804fc1108da09987488585e69a28cce809968f0199128f46ce5988a80e6b6090",
+      "kind": "images",
+      "task_id": 70,
+      "job_id": null,
+      "task_name": "day21-g03-landmark-g03-c3",
+      "frames": [
+        0,
+        3
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c1.zip!annotations.xml",
+      "sha256": "6f8f535f93955eb7eb3774a0985ba10b7da640203ef39afcc7c9c07910b549f2",
+      "kind": "video",
+      "task_id": 65,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c1",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c2.zip!annotations.xml",
+      "sha256": "34b5886c0cff4e7223c31408dec3f0c4badbd4de20cdc1a05cdba75fee180342",
+      "kind": "video",
+      "task_id": 67,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c2",
+      "frames": [
+        0,
+        479
+      ]
+    },
+    {
+      "source": "day21-g03-state-g03-c3.zip!annotations.xml",
+      "sha256": "01df60c8de479080f63ebe8e8e7c6a77b4b5be9cb9855060926d9a4301045f96",
+      "kind": "video",
+      "task_id": 69,
+      "job_id": null,
+      "task_name": "day21-g03-state-g03-c3",
+      "frames": [
+        0,
+        479
+      ]
+    }
+  ],
+  "counts": {
+    "states": 1440,
+    "events": 5,
+    "unknown": 15,
+    "landmarks": 600,
+    "faces": 12
+  },
+  "issues": [],
+  "blocked": false,
+  "raw_exports_modified": false,
+  "not_exported": {
+    "clips": [],
+    "images": []
+  }
+}

@@ -1,0 +1,12 @@
+# Lần 1 (exports/before), lỗi đã xác nhận trong qc/review_log.csv. Mẫu số riêng từng tầng.
+# A_state_frames: 1440 frame của 3 clip trừ 11 frame outside (c2 53-63) = 1429 frame quan sát được.
+#   Frame sai: c1 33 (1) + c1 188-193 (6) + c2 10-29 (20) + c3 84 (1) = 28.
+# A_landmark_points: 12 ảnh x 50 điểm = 600. Sai: c2 f261 songmui 4 điểm (không cùng group) + c3 f319 moitrong 8 điểm (thiếu lý do) = 12.
+# B_events: 6 dòng events.csv lần 1. Sai: c1 18-32 (biên), c2 10-29 (event thừa), c3 55-83 (biên) = 3.
+layers:
+  - {name: A_state_frames, sample_n: 1429, confirmed_errors: 28}
+  - {name: A_landmark_points, sample_n: 600, confirmed_errors: 12}
+  - {name: B_events, sample_n: 6, confirmed_errors: 3, critical_unresolved: 0}
+permission_ok: true
+reference_ok: true
+review_complete: true

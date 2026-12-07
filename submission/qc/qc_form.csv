@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g03-c1,state,pass,,"states.csv 480 frame, mỗi frame một giá trị hợp lệ cho mọi trường; check sau sửa 0 SCHEMA_ENUM",E,2026-12-07,1cd8a9d3deb2
+A,A2,g03-c1,state,pass,,"zoom mắt: 17/34/70/86-87/237/241/345-364 half (mi che ~65%), 18-33, 71-85, 238-240, 466-479 closed (mi trùng)",E,2026-12-07,1cd8a9d3deb2
+A,A3,g03-c1,state,n/a,,"clip c1 không có kính, khẩu trang hay vật che",E,2026-12-07,1cd8a9d3deb2
+A,A4,g03-c1,state,pass,,"modality=synthetic_rgb trong clips.csv, không gọi là NIR",E,2026-12-07,1cd8a9d3deb2
+A,A5,g03-c1,state,pass,UNKNOWN_NO_REASON-36e261f4a3,lần 1 thiếu review_reason ở mắt lệch 188-193 (đã sửa asymmetric); partial_event ở 466,E,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c1,landmark,pass,,"3 ảnh: face box + 7 cụm cùng group 1, đủ ID 0-49, mắt nhắm có mi trùng (hợp lệ)",E,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c1,landmark,pass,,"overlay ID trên ảnh phóng to; bản độc lập -r2 lệch trung bình 0,6 px, tối đa 1,6 px",E,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c1,clip,pass,,"role=driver, driver_id=drv-g03, permission_ref=perm-synth-0001",E,2026-12-07,1cd8a9d3deb2
+B,B1,g03-c1,events,pass,,events.csv 18-33 và 466-479 nằm trong 0-479,E,2026-12-07,1cd8a9d3deb2
+B,B2,g03-c1,events,pass,EVENT_DURATION-39e7f5c1d5,"16 frame nhắm (18-33) -> true; 15 frame (71-85) -> false; lần 1 cắt còn 15 frame, đã sửa",E,2026-12-07,1cd8a9d3deb2
+B,B3,g03-c1,events,pass,EVENT_STATE_CONFLICT-d51868d31e,"true ở 18, false ở 34 (end+1)",E,2026-12-07,1cd8a9d3deb2
+B,B4,g03-c1,events,pass,,ngáp 126-154 = 29 frame -> yawn_event false; nhắm 238-240 là chớp mắt,E,2026-12-07,1cd8a9d3deb2
+B,B5,g03-c1,events,pass,,không có event cùng loại chồng nhau; nhãn đã Save và export lại,E,2026-12-07,1cd8a9d3deb2
+B,B6,g03-c1,events,pass,EVENT_DURATION-e86fe7f212,466-479 chạm cuối clip: true + partial_event -> pending; 188-193 eye unknown -> event unknown,E,2026-12-07,1cd8a9d3deb2
+B,B7,g03-c1,events,pass,,"events.csv sinh từ exports/after, guideline dms-lab-v1.1",E,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c1r,landmark,pass,,"face box face_uid=g03-c1r-drv + 7 cụm cùng group, đủ 50 ID, đúng mặt có tâm gần điểm trong README gói",E,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c1r,landmark,pass,,"điểm đặt theo định nghĩa từng cụm (khoé, ¼-½-¾ mi, 1/6-5/6 môi); không đối chiếu nhãn gốc LaPa",E,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c1r,clip,pass,,ảnh LaPa giấy phép giảng dạy phi thương mại (lapa-licence-teaching); bài nộp không kèm ảnh,E,2026-12-07,1cd8a9d3deb2
+A,A1,g03-c2,state,pass,,states.csv 469 frame quan sát + 11 frame outside (53-63) ghi unknown,E,2026-12-07,1cd8a9d3deb2
+A,A2,g03-c2,state,pass,,"chớp mắt 350-358: 350-351 half, 352-356 closed, 357-358 half",E,2026-12-07,1cd8a9d3deb2
+A,A3,g03-c2,state,pass,,"53-63 mặt bị che hết (chỉ thấy khối tối): track outside, không kéo nhãn qua",E,2026-12-07,1cd8a9d3deb2
+A,A4,g03-c2,state,pass,,"modality=simulated_gray, không gọi là NIR",E,2026-12-07,1cd8a9d3deb2
+A,A5,g03-c2,state,pass,,không có trường unknown/occluded trong lúc track hiện,E,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c2,landmark,pass,BAD_GROUP-3d2fb3c03b,"lần 1 songmui ở ảnh f261 chưa Group; đã sửa, đủ 7 cụm group 1",E,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c2,landmark,pass,,"overlay ID trên 3 ảnh (cúi đầu x2, quay trái); điểm nằm trên nét mày/mi/môi",E,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c2,clip,pass,,"role=driver, driver_id=drv-g03",E,2026-12-07,1cd8a9d3deb2
+B,B1,g03-c2,events,pass,,phone 99-128 trong clip,E,2026-12-07,1cd8a9d3deb2
+B,B2,g03-c2,events,pass,,phone 99-128 = 30 frame -> đạt >= 1 s,E,2026-12-07,1cd8a9d3deb2
+B,B3,g03-c2,events,pass,,"true ở 99 (đầu cúi, mắt nhìn điện thoại), false ở 129",E,2026-12-07,1cd8a9d3deb2
+B,B4,g03-c2,events,pass,EVENT_STATE_CONFLICT-c46f195c16,"lần 1 có event thừa 10-29 (điện thoại trong tay, mắt nhìn đường); đã bỏ. 206-230 cúi nhìn đùi = gaze other, không phải phone",E,2026-12-07,1cd8a9d3deb2
+B,B5,g03-c2,events,pass,,không chồng cùng loại,E,2026-12-07,1cd8a9d3deb2
+B,B6,g03-c2,events,pass,,"outside 53-63 cắt mọi thuộc tính, không nối event qua outside",E,2026-12-07,1cd8a9d3deb2
+B,B7,g03-c2,events,pass,,events.csv từ exports/after,E,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c2r,landmark,pass,,"face box face_uid=g03-c2r-drv + 7 cụm cùng group, đủ 50 ID, đúng mặt có tâm gần điểm trong README gói",E,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c2r,landmark,pass,,"điểm đặt theo định nghĩa từng cụm (khoé, ¼-½-¾ mi, 1/6-5/6 môi); không đối chiếu nhãn gốc LaPa",E,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c2r,clip,pass,,ảnh LaPa giấy phép giảng dạy phi thương mại (lapa-licence-teaching); bài nộp không kèm ảnh,E,2026-12-07,1cd8a9d3deb2
+A,A1,g03-c3,state,pass,,states.csv 480 frame hợp lệ,E,2026-12-07,1cd8a9d3deb2
+A,A2,g03-c3,state,pass,,"124/140-141 half, 125-139 closed (15 frame), 472-479 closed; kính trong suốt không đổi trạng thái mắt",E,2026-12-07,1cd8a9d3deb2
+A,A3,g03-c3,state,pass,,"tay che mắt trái 174-192 -> occluded; kính râm 228-254 -> occluded, gaze unknown; khẩu trang 296-329, 360-394 -> mouth occluded",E,2026-12-07,1cd8a9d3deb2
+A,A4,g03-c3,state,pass,,modality=synthetic_rgb,E,2026-12-07,1cd8a9d3deb2
+A,A5,g03-c3,state,pass,,"blur 21-29 -> eye/gaze unknown + blur; mọi đoạn occluded có review_reason=occlusion, can_review=true",E,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c3,landmark,pass,OUTSIDE_REASON-03871e1f02,lần 1 moitrong outside thiếu lý do ở ảnh khẩu trang; đã đặt mask,E,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c3,landmark,pass,VISIBILITY_MIN-9db7998239,mắt bị tay che ước lượng đối xứng qua sống mũi; khoé môi trái bị cẳng tay che -> occluded,E,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c3,clip,pass,,"role=driver, driver_id=drv-g03",E,2026-12-07,1cd8a9d3deb2
+B,B1,g03-c3,events,pass,,yawn 55-84 và eyes_closed 472-479 trong clip,E,2026-12-07,1cd8a9d3deb2
+B,B2,g03-c3,events,pass,EVENT_DURATION-3112174509,"yawn 30 frame -> true; nhắm 125-139 = 15 frame -> false; lần 1 yawn còn 29 frame, đã sửa",E,2026-12-07,1cd8a9d3deb2
+B,B3,g03-c3,events,pass,EVENT_STATE_CONFLICT-b9ca692a07,"true ở 55, false ở 85",E,2026-12-07,1cd8a9d3deb2
+B,B4,g03-c3,events,pass,,không có event thừa/thiếu sau sửa,E,2026-12-07,1cd8a9d3deb2
+B,B5,g03-c3,events,pass,,không chồng cùng loại,E,2026-12-07,1cd8a9d3deb2
+B,B6,g03-c3,events,pass,EVENT_DURATION-bdbab9a9af,khẩu trang -> yawn_event unknown; kính râm/tay che -> eyes_closed_event unknown; 472-479 partial_event,E,2026-12-07,1cd8a9d3deb2
+B,B7,g03-c3,events,pass,,events.csv từ exports/after,E,2026-12-07,1cd8a9d3deb2
+A,A6,g03-c3r,landmark,pass,,"face box face_uid=g03-c3r-drv + 7 cụm cùng group, đủ 50 ID, đúng mặt có tâm gần điểm trong README gói",E,2026-12-07,1cd8a9d3deb2
+A,A7,g03-c3r,landmark,pass,,"điểm đặt theo định nghĩa từng cụm (khoé, ¼-½-¾ mi, 1/6-5/6 môi); không đối chiếu nhãn gốc LaPa",E,2026-12-07,1cd8a9d3deb2
+A,A8,g03-c3r,clip,pass,,ảnh LaPa giấy phép giảng dạy phi thương mại (lapa-licence-teaching); bài nộp không kèm ảnh,E,2026-12-07,1cd8a9d3deb2
